@@ -61,16 +61,27 @@ python3 /path/to/openphysics-bench/tasks/tetrahedra-packing/tests/check.py submi
 
 ---
 
-## Trajectory & Provenance
+## Literature Citations & References
 
-- **Reference `solution/` Usage:** The benchmark's reference `solution/` directory was never read or used; all code and coordinates were derived and generated from scratch.
-- **Workflow:** Human-in-the-loop orchestration with AI coding agents (`agy` / Gemini 4 Hydrogen) and custom C/Python SAT optimization on Linux x86_64.
+- **Published Record (`φ = 4000/4671` Double-Dimer Crystal):**
+  - E. R. Chen, M. Engel, and S. C. Glotzer, *"Dense crystalline dimer packings of regular tetrahedra"*, *Discrete & Computational Geometry* **44**, 253–265 (2010) — [`arXiv:1001.0586`](https://arxiv.org/abs/1001.0586). Establishes the analytic $\phi = 4000/4671$ double-dimer crystal packing.
+- **Monoclinic Dimer Crystal (`φ = 100/117`):**
+  - Y. Kallus, V. Elser, and S. Gravel, *"Dense periodic packings of tetrahedra with small repeating units"*, *Discrete & Computational Geometry* **44**, 245–252 (2010) — [`arXiv:0910.5226`](https://arxiv.org/abs/0910.5226). Establishes the one-parameter monoclinic dimer family reaching $\phi = 100/117$.
+- **Symmetry & Dense Tetrahedron Packing Families:**
+  - S. Torquato and Y. Jiao, *"Dense packings of the Platonic and Archimedean solids"*, *Nature* **460**, 876–879 (2009); and *"Analytical constructions of a family of dense tetrahedron packings and the role of symmetry"*, *Physical Review E* **81**, 041310 (2010) — [`arXiv:1005.0011`](https://arxiv.org/abs/1005.0011).
+- **Benchmark Specification & Verifier:**
+  - OpenRSI Foundation, [`OpenRSI-Foundation/openphysics-bench`](https://github.com/OpenRSI-Foundation/openphysics-bench) / [`OpenRSI-Foundation/physics-commons`](https://github.com/OpenRSI-Foundation/physics-commons) Problem 26 (`tetrahedra-packing`) benchmark specification and exact integer SAT verifier.
 
 ---
 
-## References
+## Tools & Credits
 
-- E. R. Chen, M. Engel, and S. C. Glotzer (2010), "Dense Crystalline Dimer Packings of Regular Tetrahedra," *Discrete & Computational Geometry* **44**, 253–280 (`arXiv:1001.0586`)
-- Y. Kallus, V. Elser, and S. Gravel (2010), "A Dense Periodic Packing of Regular Tetrahedra," *Discrete & Computational Geometry* **44**, 245–252 (`arXiv:0910.5226`)
-- S. Torquato and Y. Jiao (2010), "Exact constructions of a family of dense periodic packings of tetrahedra," *Physical Review E* **81**, 041310 (`arXiv:1005.0011`)
-- `OpenRSI-Foundation/openphysics-bench` (`tasks/tetrahedra-packing`)
+Contributor: Demetrio Belenky | Independent researcher | | radiatus-generis | solver
+
+- **Tools & Software Stack:** Python 3, NumPy, SciPy (`L-BFGS-B`), custom compiled C kernels (`dimer_basin.c`, `dimer_lbfgs.c` compiled with `gcc -O3 -march=native`), and exact rational/integer verification (`fractions.Fraction`, official `tests/check.py`).
+- **Orchestration & Model:** Google Antigravity CLI (`agy` with Gemini 4 Hydrogen) on Linux x86_64.
+- **Credits & Attribution:**
+  - Original analytical crystal geometry: E. R. Chen, M. Engel & S. C. Glotzer (2010); Y. Kallus, V. Elser & S. Gravel (2010); S. Torquato & Y. Jiao (2009, 2010).
+  - Problem formulation and exact integer SAT verifier: `OpenRSI-Foundation/openphysics-bench` (`tasks/tetrahedra-packing`).
+  - Independent exact-integer realization and solver workflow: Demetrio Belenky (`radiatus-generis`, with AI-assisted orchestration via Antigravity CLI / Gemini 4 Hydrogen).
+- **Reference `solution/` Usage:** The benchmark's reference `solution/` directory was never read or used; all code and coordinates were derived and generated from scratch.
