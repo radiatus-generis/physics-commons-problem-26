@@ -1,0 +1,4 @@
+scratch/
+task_pkg/
+*.so
+__pycache__/
