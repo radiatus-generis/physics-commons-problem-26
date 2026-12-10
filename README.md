@@ -1,6 +1,5 @@
 # [Problem 26] Solution: Exact integer periodic double-dimer packing of regular tetrahedra achieving density 4000/4671
 
-Contributor: Demetrio Belenky | Independent researcher | | radiatus-generis | solver
 
 Submission for **OpenPhysics Bench — Problem 26** (`tetrahedra-packing`), constructing an exact integer periodic packing of `N = 4` congruent regular tetrahedra per unit cell that reproduces the best known packing density `4000/4671` (`0.856347677`).
 
